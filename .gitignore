@@ -1,1 +1,3 @@
 myvenv/
+Data/*.pdf
+qdrant_storage/
