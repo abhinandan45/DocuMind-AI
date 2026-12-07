@@ -9,7 +9,7 @@ def load_pdf(path):
         if text:  # khali page skip
             pages.append({
                 "text": text,
-                "file": path.split("/")[-1],
+                "file": os.path.basename(path),
                 "page": i + 1,
             })
     return pages

@@ -12,7 +12,7 @@ client = QdrantClient(path="qdrant_storage")
 prefix = "Represent this sentence for searching relevant passages: "
 
 
-def retrieve(question, k=3):
+def retrieve(question, k=10):
     q = model.encode([prefix + question], normalize_embeddings=True)[0]
     res = client.query_points("documind", query=q.tolist(), limit=k).points
     return [r.payload for r in res]
@@ -40,8 +40,14 @@ def ask_llm(prompt):
 
 
 if __name__ == "__main__":
-    question = "Who sis pm of india"
-    chunks = retrieve(question)
-    prompt = build_prompt(question, chunks)
-    print(ask_llm(prompt))
+    while True:
+        question = input("\nSawal (band karne ke liye q): ")
+        if question.strip().lower() == "q":
+            break
+        chunks = retrieve(question)
+        print("\nMile chunks:")
+        for c in chunks:
+            print(" -", c["file"], "page", c["page"])
+        print("\nJawab:")
+        print(ask_llm(build_prompt(question, chunks)))
     client.close()
