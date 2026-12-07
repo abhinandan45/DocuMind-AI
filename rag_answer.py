@@ -3,11 +3,13 @@ from dotenv import load_dotenv
 from groq import Groq
 from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder
 
 load_dotenv()
 llm = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+reranker = CrossEncoder("BAAI/bge-reranker-base")
 client = QdrantClient(path="qdrant_storage")
 prefix = "Represent this sentence for searching relevant passages: "
 
@@ -16,6 +18,13 @@ def retrieve(question, k=10):
     q = model.encode([prefix + question], normalize_embeddings=True)[0]
     res = client.query_points("documind", query=q.tolist(), limit=k).points
     return [r.payload for r in res]
+
+
+def rerank(question, chunks, top_n=3):
+    pairs = [(question, c["text"]) for c in chunks]
+    scores = reranker.predict(pairs)
+    ranked = sorted(zip(scores, chunks), key=lambda x: x[0], reverse=True)
+    return [c for s, c in ranked[:top_n]]
 
 
 def build_prompt(question, chunks):
