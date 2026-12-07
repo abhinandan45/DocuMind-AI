@@ -1,4 +1,5 @@
 import pymupdf
+import os
 
 def load_pdf(path):
     doc = pymupdf.open(path)
