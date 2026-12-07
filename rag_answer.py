@@ -53,7 +53,8 @@ if __name__ == "__main__":
         question = input("\nSawal (band karne ke liye q): ")
         if question.strip().lower() == "q":
             break
-        chunks = retrieve(question)
+        chunks = retrieve(question, k=10)
+        chunks = rerank(question, chunks)
         print("\nMile chunks:")
         for c in chunks:
             print(" -", c["file"], "page", c["page"])
