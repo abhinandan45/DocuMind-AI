@@ -15,7 +15,7 @@ client = QdrantClient(path="qdrant_storage")
 prefix = "Represent this sentence for searching relevant passages: "
 
 
-# ---------- BM25 index (startup pe ek baar) ----------
+# ---------- BM25 index  ----------
 def tokenize(text):
     return re.findall(r"\w+", text.lower())
 
@@ -30,7 +30,7 @@ while True:
 bm25 = BM25Okapi([tokenize(c["text"]) for c in all_payloads])
 
 
-# ---------- Retrieval ----------
+# ---------- Retrieval -----------
 def retrieve(question, k=20):
     q = model.encode([prefix + question], normalize_embeddings=True)[0]
     res = client.query_points("documind", query=q.tolist(), limit=k).points
