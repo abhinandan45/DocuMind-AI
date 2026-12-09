@@ -61,7 +61,7 @@ def rerank(question, chunks, top_n=3):
     return [c for s, c in ranked[:top_n]]
 
 
-# ---------- Answer ----------
+# -------- Answer --------
 def build_prompt(question, chunks):
     context = ""
     for c in chunks:
