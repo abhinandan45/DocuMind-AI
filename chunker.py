@@ -6,6 +6,7 @@ splitter = RecursiveCharacterTextSplitter(
     chunk_overlap=150,
 )
 
+
 def make_chunks(pages):
     all_chunks = []
     for p in pages:
