@@ -20,5 +20,10 @@
   {"q": "What is a grace period in this policy?", "file": "hdfc_term_policy.pdf", "pages": [5, 11]},
   {"q": "What happens if the life assured dies by suicide within 12 months of the policy starting?", "file": "hdfc_term_policy.pdf", "pages": [16]},
   {"q": "Under which section of the Insurance Act can a policyholder nominate a person?", "file": "hdfc_term_policy.pdf", "pages": [17, 40]},
-  {"q": "Who is authorized to receive the sum assured if the nominee is a minor?", "file": "hdfc_term_policy.pdf", "pages": [5]}
+  {"q": "Who is authorized to receive the sum assured if the nominee is a minor?", "file": "hdfc_term_policy.pdf", "pages": [5]},
+  {"q": "What were the consolidated cash and cash equivalents as at March 31, 2026?", "file": "consolidated.pdf", "pages": [11, 36], "answer": "22,201 crore"},
+  {"q": "What was the total equity as at March 31, 2026?", "file": "consolidated.pdf", "pages": [12], "answer": "93,297 crore"},
+  {"q": "What was the consolidated profit before tax for the year?", "file": "consolidated.pdf", "pages": [13], "answer": "39,995 crore"},
+  {"q": "What was the net decrease in cash and cash equivalents during the year?", "file": "consolidated.pdf", "pages": [21], "answer": "3,854 crore"},
+  {"q": "What were the net deferred tax assets as at March 31, 2026?", "file": "consolidated.pdf", "pages": [11], "answer": "2,264 crore"}
 ]
