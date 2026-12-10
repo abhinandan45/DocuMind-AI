@@ -19,3 +19,18 @@ def rewrite(question):
         f"QUESTION: {question}"
     )
     return ask_llm(prompt).strip()
+
+
+if __name__ == "__main__":
+    q = "How many employees did Infosys have on March 31, 2026?"
+
+    chunks = rerank(q, hybrid_retrieve(q, k=10))
+    print("Grade 1:", grade(q, chunks))
+
+    new_q = rewrite(q)
+    print("Rewritten:", new_q)
+
+    chunks2 = rerank(new_q, hybrid_retrieve(new_q, k=10))
+    print("Grade 2:", grade(q, chunks2))
+
+    client.close()
