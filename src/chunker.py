@@ -10,12 +10,10 @@ splitter = RecursiveCharacterTextSplitter(
 def make_chunks(pages):
     all_chunks = []
     for p in pages:
-        for c in splitter.split_text(p["text"]):
-            all_chunks.append({
-                "text": c,
-                "file": p["file"],
-                "page": p["page"],
-            })
+        header = " ".join(p["text"].split())[:120]
+        for i, c in enumerate(splitter.split_text(p["text"])):
+            text = c if i == 0 else header + " ... " + c
+            all_chunks.append({"text": text, "file": p["file"], "page": p["page"]})
     return all_chunks
 
 if __name__ == "__main__":
