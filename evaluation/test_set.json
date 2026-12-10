@@ -11,5 +11,10 @@
   {"q": "Who is eligible for child care leave?", "file": "ccs_leave_rules.pdf", "pages": [39]},
   {"q": "Can child care leave be combined with leave of any other kind?", "file": "ccs_leave_rules.pdf", "pages": [40]},
   {"q": "How is the leave account of a government servant credited with earned leave in departments other than vacation departments?", "file": "ccs_leave_rules.pdf", "pages": [18, 19]},
-  {"q": "Which form is the medical certificate of fitness to return to duty?", "file": "ccs_leave_rules.pdf", "pages": [17, 61]}
+  {"q": "Which form is the medical certificate of fitness to return to duty?", "file": "ccs_leave_rules.pdf", "pages": [17, 61]},
+  {"q": "What is the Video based Customer Identification Process (V-CIP)?", "file": "rbi_kyc.pdf", "pages": [13]},
+  {"q": "How is the beneficial owner defined where the customer is a company?", "file": "rbi_kyc.pdf", "pages": [5]},
+  {"q": "What does periodic updation of KYC mean?", "file": "rbi_kyc.pdf", "pages": [12]},
+  {"q": "What is required from an individual customer if there is no change in KYC information at the time of updation?", "file": "rbi_kyc.pdf", "pages": [40]},
+  {"q": "What is the Central KYC Records Registry (CKYCR)?", "file": "rbi_kyc.pdf", "pages": [7]}
 ]
