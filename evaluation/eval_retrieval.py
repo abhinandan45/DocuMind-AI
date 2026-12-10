@@ -1,7 +1,7 @@
 import json
-from rag_answer import retrieve, hybrid_retrieve, rerank, client
+from src.rag_answer import retrieve, hybrid_retrieve, rerank, client
 
-tests = json.load(open("test_set.json", encoding="utf-8"))
+tests = json.load(open("evaluation/test_set.json", encoding="utf-8"))
 
 def is_hit(chunks, t):
     return any(c["file"] == t["file"] and c["page"] in t["pages"] for c in chunks)

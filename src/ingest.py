@@ -1,8 +1,8 @@
 import glob
 from qdrant_client import QdrantClient, models
 from sentence_transformers import SentenceTransformer
-from doc_load import load_pdf
-from chunker import make_chunks
+from src.doc_load import load_pdf
+from src.chunker import make_chunks
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 client = QdrantClient(path="qdrant_storage")

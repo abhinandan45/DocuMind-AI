@@ -1,5 +1,4 @@
-from rag_answer import hybrid_retrieve, rerank, ask_llm, client
-
+from src.rag_answer import hybrid_retrieve, rerank, ask_llm, client
 
 def grade(question, chunks):
     context = "\n\n".join(c["text"] for c in chunks)
