@@ -6,5 +6,10 @@
   {"q": "How many employees did Infosys have on March 31, 2026?", "file": "infosys_mdna.pdf", "pages": [10]},
   {"q": "What was the consolidated net profit in fiscal 2026?", "file": "infosys_mdna.pdf", "pages": [7]},
   {"q": "What is the effective tax rate for consolidated?", "file": "infosys_mdna.pdf", "pages": [5]},
-  {"q": "Which segment had the highest revenue?", "file": "infosys_mdna.pdf", "pages": [6]}
+  {"q": "Which segment had the highest revenue?", "file": "infosys_mdna.pdf", "pages": [6]},
+  {"q": "Which female government servants can be granted maternity leave?", "file": "ccs_leave_rules.pdf", "pages": [36]},
+  {"q": "Who is eligible for child care leave?", "file": "ccs_leave_rules.pdf", "pages": [39]},
+  {"q": "Can child care leave be combined with leave of any other kind?", "file": "ccs_leave_rules.pdf", "pages": [40]},
+  {"q": "How is the leave account of a government servant credited with earned leave in departments other than vacation departments?", "file": "ccs_leave_rules.pdf", "pages": [18, 19]},
+  {"q": "Which form is the medical certificate of fitness to return to duty?", "file": "ccs_leave_rules.pdf", "pages": [17, 61]}
 ]
