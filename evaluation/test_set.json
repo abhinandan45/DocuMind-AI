@@ -16,5 +16,9 @@
   {"q": "How is the beneficial owner defined where the customer is a company?", "file": "rbi_kyc.pdf", "pages": [5]},
   {"q": "What does periodic updation of KYC mean?", "file": "rbi_kyc.pdf", "pages": [12]},
   {"q": "What is required from an individual customer if there is no change in KYC information at the time of updation?", "file": "rbi_kyc.pdf", "pages": [40]},
-  {"q": "What is the Central KYC Records Registry (CKYCR)?", "file": "rbi_kyc.pdf", "pages": [7]}
+  {"q": "What is the Central KYC Records Registry (CKYCR)?", "file": "rbi_kyc.pdf", "pages": [7]},
+  {"q": "What is a grace period in this policy?", "file": "hdfc_term_policy.pdf", "pages": [5, 11]},
+  {"q": "What happens if the life assured dies by suicide within 12 months of the policy starting?", "file": "hdfc_term_policy.pdf", "pages": [16]},
+  {"q": "Under which section of the Insurance Act can a policyholder nominate a person?", "file": "hdfc_term_policy.pdf", "pages": [17, 40]},
+  {"q": "Who is authorized to receive the sum assured if the nominee is a minor?", "file": "hdfc_term_policy.pdf", "pages": [5]}
 ]
