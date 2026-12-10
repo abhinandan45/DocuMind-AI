@@ -15,7 +15,7 @@ class State(TypedDict):
 
 def retrieve_node(state):
     q = state["query"]
-    return {"chunks": rerank(q, hybrid_retrieve(q, k=10))}
+    return {"chunks": rerank(q, hybrid_retrieve(q, k=30))}
 
 
 def grade_node(state):

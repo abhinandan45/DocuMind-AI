@@ -1,5 +1,5 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from doc_load import load_pdf
+from src.doc_load import load_pdf
 
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=1000,

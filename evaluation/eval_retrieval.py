@@ -9,7 +9,8 @@ def is_hit(chunks, t):
 setups = {
     "dense": lambda q: retrieve(q, k=3),
     "hybrid": lambda q: hybrid_retrieve(q, k=3),
-    "hybrid+rerank": lambda q: rerank(q, hybrid_retrieve(q, k=10)),
+    "hybrid+rerank(10)": lambda q: rerank(q, hybrid_retrieve(q, k=10)),
+    "hybrid+rerank(30)": lambda q: rerank(q, hybrid_retrieve(q, k=30)),
 }
 
 for name, fn in setups.items():
