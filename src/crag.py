@@ -3,7 +3,6 @@ from langgraph.graph import StateGraph, END
 from src.rag_answer import hybrid_retrieve, rerank, ask_llm, build_prompt, client
 from src.graph_rag import grade, rewrite
 
-
 class State(TypedDict):
     question: str
     query: str
@@ -11,7 +10,6 @@ class State(TypedDict):
     relevant: bool
     tries: int
     answer: str
-
 
 def retrieve_node(state):
     q = state["query"]
