@@ -72,6 +72,7 @@ def build_prompt(question, chunks):
         "Do not expand abbreviations unless the context does. "
         "After each point, cite the source EXACTLY like [Source: file_name.pdf, Page N], "
         "using the file name shown in the context.\n\n"
+        "Write numbers exactly as they appear in the context. "
         f"CONTEXT:\n{context}\nQUESTION: {question}"
     )
 
