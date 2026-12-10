@@ -77,6 +77,7 @@ def build_prompt(question, chunks):
     )
 
 
+
 def ask_llm(prompt):
     r = llm.chat.completions.create(
         model="openai/gpt-oss-120b",
