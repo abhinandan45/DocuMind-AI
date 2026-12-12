@@ -4,6 +4,7 @@ from langgraph.graph import StateGraph, END
 from src.rag_answer import hybrid_retrieve, rerank, ask_llm, build_prompt, client
 from src.graph_rag import grade, rewrite
 from src.guardrails import check_input, mask_pii
+import re
 
 
 class State(TypedDict):
@@ -67,6 +68,7 @@ def ask(question):
         "chunks": [], "relevant": False, "tries": 0, "answer": "",
     })
     result["answer"] = mask_pii(result["answer"])
+    result["answer"] = re.sub(r"【(.*?)】", r"[\1]", result["answer"])
     return result
 
 
