@@ -25,5 +25,7 @@
   {"q": "What was the total equity as at March 31, 2026?", "file": "consolidated.pdf", "pages": [12], "answer": "93,297 crore"},
   {"q": "What was the consolidated profit before tax for the year?", "file": "consolidated.pdf", "pages": [13], "answer": "39,995 crore"},
   {"q": "What was the net decrease in cash and cash equivalents during the year?", "file": "consolidated.pdf", "pages": [21], "answer": "3,854 crore"},
-  {"q": "What were the net deferred tax assets as at March 31, 2026?", "file": "consolidated.pdf", "pages": [11], "answer": "2,264 crore"}
+  {"q": "What were the net deferred tax assets as at March 31, 2026?", "file": "consolidated.pdf", "pages": [11], "answer": "2,264 crore"},
+  {"q": "Can a bank verify a customer over a video call?", "file": "rbi_kyc.pdf", "pages": [13]},
+  {"q": "Infosys ke kitne employees hain?", "file": "infosys_mdna.pdf", "pages": [10]}
 ]
