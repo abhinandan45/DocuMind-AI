@@ -8,7 +8,7 @@ fake = (
     "Identification Process (V-CIP) conducted by a Recognising Entity. "
     "The customer must also pay a verification fee of Rs 500."
 )
-
+print([(c["file"], c["page"]) for c in r["chunks"]])
 verdict = judge(fake, r["chunks"])
 print(verdict)
 good, total = score(verdict)
