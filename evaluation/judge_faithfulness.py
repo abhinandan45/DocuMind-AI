@@ -1,4 +1,3 @@
-from src.crag import ask, client
 from src.rag_answer import ask_llm
 
 
@@ -13,14 +12,20 @@ def judge(answer, chunks):
     return ask_llm(prompt)
 
 
-q = "Can a bank verify a customer over a video call?"
-r = ask(q)
-print("JAWAB:", r["answer"], "\n")
+def score(verdict):
+    lines = [l for l in verdict.splitlines()
+             if l.strip().upper().startswith(("SUPPORTED", "UNSUPPORTED"))]
+    good = sum(l.strip().upper().startswith("SUPPORTED") for l in lines)
+    return good, len(lines)
 
-verdict = judge(r["answer"], r["chunks"])
-print(verdict)
 
-lines = [l for l in verdict.splitlines() if l.strip().upper().startswith(("SUPPORTED", "UNSUPPORTED"))]
-good = sum(l.strip().upper().startswith("SUPPORTED") for l in lines)
-print(f"\nFaithfulness: {good}/{len(lines)}")
-client.close()
+if __name__ == "__main__":
+    from src.crag import ask, client
+
+    r = ask("Can a bank verify a customer over a video call?")
+    print("JAWAB:", r["answer"], "\n")
+    verdict = judge(r["answer"], r["chunks"])
+    print(verdict)
+    good, total = score(verdict)
+    print(f"\nFaithfulness: {good}/{total}")
+    client.close()
