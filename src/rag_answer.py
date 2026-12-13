@@ -63,8 +63,8 @@ def _rr(rr_model, question, chunks, n):
 
 
 def rerank(question, chunks, top_n=3):
-    if len(chunks) > 10:
-        chunks = _rr(small_reranker, question, chunks, 10)
+    if len(chunks) > 6:
+        chunks = _rr(small_reranker, question, chunks, 6)
     return _rr(reranker, question, chunks, top_n)
 
 
