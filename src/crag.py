@@ -36,7 +36,7 @@ def generate_node(state):
 
 
 def decide(state):
-    if state["relevant"] or state["tries"] >= 2:
+    if state["relevant"] or state["tries"] >= 1:
         return "generate"
     return "rewrite"
 
