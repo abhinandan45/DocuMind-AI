@@ -2,3 +2,8 @@ myvenv/
 Data/*.pdf
 qdrant_storage/
 .env
+hf_space/
+logs.db
+requirements_backup.txt
+__pycache__/
+*.pyc
