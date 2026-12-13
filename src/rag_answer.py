@@ -92,6 +92,19 @@ def ask_llm(prompt):
     )
     return r.choices[0].message.content
 
+def ask_llm_stream(prompt):
+    stream = llm.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0,
+        stream=True,
+    )
+    for chunk in stream:
+        if chunk.choices:
+            piece = chunk.choices[0].delta.content
+            if piece:
+                yield piece
+
 
 if __name__ == "__main__":
     while True:
