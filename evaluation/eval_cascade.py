@@ -13,7 +13,6 @@ def rr(model, q, chunks, n):
     ranked = sorted(zip(scores, chunks), key=lambda x: x[0], reverse=True)
     return [c for s, c in ranked[:n]]
 
-
 def cascade(q):
     pool = hybrid_retrieve(q, k=30)
     return rr(big, q, rr(small, q, pool, 10), 3)
