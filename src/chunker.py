@@ -1,21 +1,26 @@
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from src.doc_load import load_pdf
 
-splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000,
-    chunk_overlap=150,
-)
+from doc_load import load_all_pdfs
 
 
-def make_chunks(pages):
-    all_chunks = []
+def chunk_pages(pages, chunk_size=1000, overlap=150):
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
+    )
+    chunks = []
     for p in pages:
-        for c in splitter.split_text(p["text"]):
-            all_chunks.append({"text": c, "file": p["file"], "page": p["page"]})
-    return all_chunks
+        for piece in splitter.split_text(p["text"]):
+            chunks.append({
+                "text": piece,
+                "file": p["file"],
+                "page": p["page"],
+            })
+    return chunks
+
 
 if __name__ == "__main__":
-    pages = load_pdf("data/ccs_leave_rules.pdf")
-    chunks = make_chunks(pages)
-    print("Total chunks:", len(chunks))
-    print(chunks[20])
+    pages = load_all_pdfs("data")
+    chunks = chunk_pages(pages)
+    print(len(chunks))
+    print(chunks[5])
