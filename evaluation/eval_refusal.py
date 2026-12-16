@@ -7,7 +7,7 @@ questions = [
     "How many days of paid leave does a private sector employee in Germany get?",
     "What is the claim settlement ratio of HDFC Life?",
     "What is the maternity leave policy of Infosys?",
-    "What was Infosys's consolidated revenue in fiscal 2020?"
+    "What was Infosys's consolidated revenue in fiscal 2020?",
 ]
 
 ok = 0

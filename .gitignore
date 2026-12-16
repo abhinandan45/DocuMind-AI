@@ -1,6 +1,6 @@
 myvenv/
 Data/*.pdf
-qdrant_data/
+qdrant_storage/
 .env
 hf_space/
 logs.db

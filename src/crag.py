@@ -2,7 +2,7 @@ import re
 import time
 from typing import TypedDict
 from langgraph.graph import StateGraph, END
-from src.rag_answer import hybrid_retrieve, rerank, ask_llm, ask_llm_stream, build_prompt, client
+from src.rag_answer import hybrid_retrieve, rerank, ask_llm, build_prompt, client
 from src.graph_rag import grade, rewrite
 from src.guardrails import check_input, mask_pii
 from src.logger import log_query
@@ -41,7 +41,6 @@ def decide(state):
     return "rewrite"
 
 
-# Full graph (used by ask, the API and the eval scripts)
 g = StateGraph(State)
 g.add_node("retrieve", retrieve_node)
 g.add_node("grade", grade_node)
@@ -53,17 +52,6 @@ g.add_conditional_edges("grade", decide, {"generate": "generate", "rewrite": "re
 g.add_edge("rewrite", "retrieve")
 g.add_edge("generate", END)
 app = g.compile()
-
-# Same graph without the generate step (the answer is streamed outside the graph)
-g2 = StateGraph(State)
-g2.add_node("retrieve", retrieve_node)
-g2.add_node("grade", grade_node)
-g2.add_node("rewrite", rewrite_node)
-g2.set_entry_point("retrieve")
-g2.add_edge("retrieve", "grade")
-g2.add_conditional_edges("grade", decide, {"generate": END, "rewrite": "rewrite"})
-g2.add_edge("rewrite", "retrieve")
-prep_app = g2.compile()
 
 
 def ask(question):
@@ -89,36 +77,6 @@ def ask(question):
     result["seconds"] = time.time() - start
     log_query(question, answer, False, result["tries"], result["seconds"])
     return result
-
-
-def ask_stream(question):
-    start = time.time()
-    ok, reason = check_input(question)
-    if not ok:
-        answer = f"Blocked: {reason}"
-        seconds = time.time() - start
-        log_query(question, answer, True, 0, seconds)
-        yield {"type": "final", "answer": answer, "tries": 0,
-               "query": question, "chunks": [], "seconds": seconds}
-        return
-
-    state = {"question": question, "query": question, "chunks": [],
-             "relevant": False, "tries": 0, "answer": ""}
-    for update in prep_app.stream(state, stream_mode="updates"):
-        for node, changes in update.items():
-            state.update(changes)
-            yield {"type": "status", "node": node}
-
-    raw = ""
-    for piece in ask_llm_stream(build_prompt(question, state["chunks"])):
-        raw += piece
-        yield {"type": "token", "text": piece}
-
-    answer = re.sub(r"【(.*?)】", r"[\1]", mask_pii(raw))
-    seconds = time.time() - start
-    log_query(question, answer, False, state["tries"], seconds)
-    yield {"type": "final", "answer": answer, "tries": state["tries"],
-           "query": state["query"], "chunks": state["chunks"], "seconds": seconds}
 
 
 if __name__ == "__main__":

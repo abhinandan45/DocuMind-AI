@@ -2,6 +2,7 @@ import sqlite3
 
 DB = "logs.db"
 
+
 def _conn():
     c = sqlite3.connect(DB)
     c.execute(
