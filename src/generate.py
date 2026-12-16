@@ -4,7 +4,7 @@ import sys
 
 from dotenv import load_dotenv
 from groq import Groq
-from hybrid_search import search
+from rerank_search import search
 
 
 load_dotenv()
