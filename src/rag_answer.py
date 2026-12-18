@@ -105,3 +105,4 @@ if __name__ == "__main__":
         print("\nJawab:")
         print(ask_llm(build_prompt(question, chunks)))
     client.close()
+
