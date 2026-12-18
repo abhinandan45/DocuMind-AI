@@ -13,7 +13,6 @@ def _conn():
     )
     return c
 
-
 def log_query(question, answer, blocked, rewrites, seconds):
     c = _conn()
     c.execute(
