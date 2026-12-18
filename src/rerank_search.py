@@ -14,3 +14,4 @@ def search(query, k=5, candidates=30):
     for c, s in ranked:
         c.score = float(s)
     return [c for c, _ in ranked]
+
