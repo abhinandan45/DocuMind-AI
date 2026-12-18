@@ -7,6 +7,7 @@ from src.chunker import make_chunks
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 client = QdrantClient(path="qdrant_storage")
 
+
 all_chunks = []
 for path in sorted(glob.glob("data/*.pdf")):
     pages = load_pdf(path)
